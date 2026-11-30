@@ -148,26 +148,26 @@ Just checks if the server is running.
 
 **Send a payment for the first time:**
 ```bash
-curl -X POST http://localhost:8000/process-payment \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-key-001" \
-  -d '{"amount": 100, "currency": "GHS"}'
+curl -X POST http://localhost:8000/process-payment ^
+  -H "Content-Type: application/json" ^
+  -H "Idempotency-Key: my-key-001" ^
+  -d "{\"amount\": 100, \"currency\": \"GHS\"}"
 ```
 
 **Send the same request again (should come back immediately with same result):**
 ```bash
-curl -X POST http://localhost:8000/process-payment \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-key-001" \
-  -d '{"amount": 100, "currency": "GHS"}'
+curl -X POST http://localhost:8000/process-payment ^
+  -H "Content-Type: application/json" ^
+  -H "Idempotency-Key: my-key-001" ^
+  -d "{\"amount\": 100, \"currency\": \"GHS\"}"
 ```
 
 **Try changing the amount with the same key (should be rejected):**
 ```bash
-curl -X POST http://localhost:8000/process-payment \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: my-key-001" \
-  -d '{"amount": 500, "currency": "GHS"}'
+curl -X POST http://localhost:8000/process-payment ^
+  -H "Content-Type: application/json" ^
+  -H "Idempotency-Key: my-key-001" ^
+  -d "{\"amount\": 500, \"currency\": \"GHS\"}"
 ```
 
 ---
